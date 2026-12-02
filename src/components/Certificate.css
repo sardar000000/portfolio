@@ -1,0 +1,559 @@
+/* ─────────────────────────────────────────────────────────────────────
+   Certificates — re-creations of the original documents.
+
+   Every size is written in container-query units (cqw), so a card scales
+   as one piece from thumbnail to full-screen. The max() floors keep the
+   text readable on phones, where the card simply grows taller.
+   ───────────────────────────────────────────────────────────────────── */
+
+.cert {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+}
+
+/* ═══ Layout 1 — Instacks × Gradstreet course certificate ════════════ */
+
+.cert-mat {
+  position: relative;
+  overflow: hidden;
+  padding: 3.4cqw;
+  border-radius: max(1.2cqw, 8px);
+  background: #eef0f5;
+  box-shadow: 0 1.4cqw 4.5cqw rgba(0, 0, 0, 0.5);
+}
+
+.cert-corner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40cqw;
+  height: 40cqw;
+  pointer-events: none;
+}
+.cert-corner::before,
+.cert-corner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.cert-corner::before {
+  background: #1c2343;
+  clip-path: polygon(0 0, 32% 0, 0 32%);
+}
+.cert-corner::after {
+  background: #5a65a0;
+  clip-path: polygon(36% 0, 44% 0, 0 44%, 0 36%);
+}
+.cert-corner-tr {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+}
+.cert-corner-bl {
+  top: auto;
+  bottom: 0;
+  transform: scaleY(-1);
+}
+.cert-corner-br {
+  top: auto;
+  bottom: 0;
+  left: auto;
+  right: 0;
+  transform: scale(-1);
+}
+
+.cert-paper {
+  position: relative;
+  z-index: 1;
+  padding: max(3.2cqw, 16px) max(4.4cqw, 18px) max(3.2cqw, 18px);
+  border-radius: max(3cqw, 14px);
+  background: #fff;
+  color: #1c2343;
+  text-align: center;
+  box-shadow: 0 0.3cqw 1.4cqw rgba(18, 24, 52, 0.2);
+}
+.cert-paper::before {
+  content: "";
+  position: absolute;
+  inset: max(1.3cqw, 7px);
+  border: 1px solid #d6dae5;
+  border-radius: max(2cqw, 9px);
+  pointer-events: none;
+}
+
+.cert-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4cqw 2cqw;
+  font-size: max(1.2cqw, 9px);
+  line-height: 1.5;
+  text-align: left;
+  color: #5d6376;
+}
+.cert-meta strong {
+  color: #1c2343;
+  font-weight: 700;
+}
+.cert-meta-iso {
+  margin-left: auto;
+  color: #0b8f93;
+  font-weight: 700;
+}
+
+.cert-brands {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: max(1.8cqw, 12px);
+  margin-top: max(1.8cqw, 10px);
+}
+.cert-brand {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.cert-brand-instacks {
+  gap: max(0.5cqw, 3px);
+  font-size: max(2.6cqw, 15px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #1c2343;
+}
+.cert-divider {
+  width: 1px;
+  height: max(2.8cqw, 18px);
+  background: #c4c9d6;
+}
+.cert-brand-gradstreet {
+  gap: max(0.6cqw, 4px);
+  font-size: max(1.45cqw, 9.5px);
+}
+.cert-gradstreet-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.25;
+}
+.cert-gradstreet-name {
+  font-size: 1.12em;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #2c3766;
+}
+.cert-gradstreet-tag {
+  font-size: max(0.8cqw, 6.5px);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #7a8093;
+}
+.cert-mark {
+  flex: none;
+  width: 1.6em;
+  height: 1.6em;
+}
+.cert-mark-sm {
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+}
+
+.cert-title {
+  margin-top: max(1cqw, 5px);
+  font-size: max(10cqw, 30px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+.cert-sub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: max(2.4cqw, 10px);
+  margin-top: max(0.4cqw, 2px);
+  font-size: max(2.1cqw, 11px);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.cert-rule {
+  flex: 0 1 10cqw;
+  min-width: 14px;
+  height: max(0.22cqw, 1.5px);
+  background: #1c2343;
+}
+.cert-presented {
+  margin-top: max(2.6cqw, 12px);
+  font-size: max(1.75cqw, 10.5px);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.cert-name {
+  margin-top: max(0.3cqw, 2px);
+  font-size: max(5.6cqw, 26px);
+  line-height: 1.3;
+  color: #1c2343;
+}
+.cert-goldline {
+  display: block;
+  width: max(40cqw, 140px);
+  height: max(0.3cqw, 1.5px);
+  margin: 0 auto;
+  background: linear-gradient(90deg, #ecd27a, #c9a227);
+}
+.cert-body {
+  max-width: 72cqw;
+  margin: max(2cqw, 10px) auto 0;
+  font-size: max(1.6cqw, 10.5px);
+  line-height: 1.65;
+  color: #4b5164;
+}
+.cert-body strong {
+  color: #1c2343;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.cert-signs {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: max(3cqw, 14px);
+  margin-top: max(2.6cqw, 14px);
+}
+.cert-sign {
+  min-width: 0;
+}
+.cert-sign-ink {
+  padding: 0 max(1.2cqw, 4px);
+  overflow: hidden;
+  font-size: max(3.2cqw, 17px);
+  line-height: 1.2;
+  color: #2b3460;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cert-sign-line {
+  margin-top: max(0.4cqw, 2px);
+  border-bottom: max(0.2cqw, 1.5px) solid #1c2343;
+}
+.cert-sign-name {
+  margin-top: max(0.9cqw, 4px);
+  font-size: max(1.6cqw, 10.5px);
+  font-weight: 600;
+  line-height: 1.45;
+}
+.cert-sign-role {
+  font-size: max(1.5cqw, 10px);
+  line-height: 1.45;
+  color: #3a4157;
+}
+.cert-medal {
+  display: block;
+  width: max(12.5cqw, 54px);
+  height: auto;
+}
+
+/* the two issuer marks stack on very narrow cards — drop the divider between them */
+@container (max-width: 420px) {
+  .cert-divider {
+    display: none;
+  }
+}
+
+/* ═══ Layout 2 — Codec Technologies internship certificate ═══════════ */
+
+.cert-mat-dark {
+  padding: max(1.7cqw, 7px);
+  border-radius: max(1.5cqw, 8px);
+  background: linear-gradient(135deg, #4a4e55 0%, #1b1d21 40%, #0f1113 62%, #33373e 100%);
+}
+
+.codec {
+  position: relative;
+  overflow: hidden;
+  padding: max(3.2cqw, 16px) max(4.6cqw, 18px) max(3cqw, 16px);
+  border-radius: max(0.9cqw, 5px);
+  background: radial-gradient(130% 100% at 10% 100%, #fbf3c9 0%, #fdfbf1 40%, #fefefb 80%);
+  color: #16171a;
+  text-align: center;
+}
+
+.codec-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: max(2cqw, 10px);
+  text-align: left;
+}
+.codec-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: max(0.7cqw, 4px);
+  font-size: max(1.2cqw, 7.5px);
+  line-height: 1.1;
+  color: #b3252f;
+}
+.codec-brand-mark {
+  flex: none;
+  width: 4.2em;
+  height: 4.2em;
+}
+.codec-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+.codec-brand-name {
+  font-size: 2.75em;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.codec-brand-sub {
+  margin-top: 0.25em;
+  font-size: 1em;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.codec-nip {
+  display: inline-flex;
+  align-items: center;
+  gap: max(0.5cqw, 3px);
+  font-size: max(1.2cqw, 7.5px);
+  line-height: 1.08;
+}
+.codec-nip-mark {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.14em;
+  font-size: max(3.6cqw, 18px);
+}
+.codec-nip-mark i {
+  display: block;
+  width: 0.3em;
+  border-radius: 0.05em;
+  transform: skewX(-16deg);
+}
+.codec-nip-mark i:nth-child(1) {
+  height: 0.62em;
+  background: #f0911a;
+}
+.codec-nip-mark i:nth-child(2) {
+  height: 1em;
+  background: #1d4fb0;
+}
+.codec-nip-mark i:nth-child(3) {
+  height: 0.5em;
+  background: #2f9d4e;
+}
+.codec-nip-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.codec-nip-1 {
+  font-size: 1.75em;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #f0911a;
+}
+.codec-nip-2 {
+  font-size: 1.8em;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #1d4fb0;
+}
+.codec-nip-3 {
+  font-size: 1.15em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #2f9d4e;
+}
+
+.codec-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: max(2.6cqw, 12px);
+  margin-top: max(3.2cqw, 16px);
+}
+.codec-title-main {
+  flex: none;
+  font-size: max(5.5cqw, 26px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-align: left;
+  color: #1f2022;
+}
+.codec-title-sub {
+  display: block;
+  margin-top: 0.25em;
+  font-size: 0.4em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: right;
+}
+.codec-vrule {
+  flex: none;
+  width: 1px;
+  align-self: stretch;
+  min-height: max(7cqw, 34px);
+  background: #3a3b3f;
+}
+.codec-award {
+  flex: none;
+  font-size: max(2.5cqw, 12.5px);
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: left;
+}
+.codec-award strong {
+  display: block;
+  font-size: 1.06em;
+}
+
+.codec-body {
+  max-width: 80cqw;
+  margin: max(3cqw, 14px) auto 0;
+}
+.codec-from {
+  font-size: max(2cqw, 11px);
+  font-weight: 700;
+  font-style: italic;
+}
+.codec-line {
+  margin-top: max(0.4cqw, 2px);
+  font-size: max(1.9cqw, 10.5px);
+  line-height: 1.6;
+  color: #1c1d20;
+}
+.codec-from + .codec-line {
+  margin-top: max(1cqw, 5px);
+}
+.codec-role {
+  margin-top: max(0.5cqw, 3px);
+  font-size: max(2.3cqw, 12px);
+  font-weight: 700;
+}
+
+.codec-foot {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: max(2.4cqw, 12px);
+  margin-top: max(2.8cqw, 14px);
+  text-align: left;
+}
+.codec-gfe {
+  display: flex;
+  flex-direction: column;
+  font-size: max(1.8cqw, 10px);
+  line-height: 1.3;
+  color: #7a7a7a;
+}
+.codec-gfe strong {
+  font-size: 1.12em;
+  font-weight: 700;
+  color: #5c5c5c;
+}
+.codec-aicte {
+  align-self: end;
+  justify-self: center;
+  max-width: 100%;
+  font-size: max(1.05cqw, 7px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #222;
+  overflow-wrap: anywhere;
+}
+.codec-sign {
+  justify-self: end;
+  min-width: max(17cqw, 110px);
+  text-align: center;
+}
+.codec-sign-ink {
+  font-size: max(2.6cqw, 15px);
+  line-height: 1.1;
+  color: #17181b;
+  white-space: nowrap;
+}
+.codec-sign-line {
+  margin-top: 0.15em;
+  border-bottom: max(0.15cqw, 1.5px) solid #17181b;
+}
+.codec-sign-name {
+  display: flex;
+  flex-direction: column;
+  margin-top: max(0.5cqw, 3px);
+  font-size: max(1.7cqw, 10px);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.35;
+}
+.codec-sign-name em + em {
+  font-size: 1.08em;
+}
+
+/* narrow cards: stack the headline and footer blocks */
+@container (max-width: 560px) {
+  .codec-title {
+    flex-wrap: wrap;
+  }
+  .codec-vrule {
+    display: none;
+  }
+  .codec-title-main,
+  .codec-award {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+  .codec-title-sub {
+    text-align: center;
+  }
+  .codec-foot {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .codec-gfe {
+    align-items: center;
+  }
+  .codec-sign {
+    justify-self: center;
+  }
+}
+
+/* tab switch */
+.cert-swap {
+  animation: certSwap 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes certSwap {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cert-swap {
+    animation: none;
+  }
+}

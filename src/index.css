@@ -1,0 +1,441 @@
+@import "tailwindcss";
+
+@theme {
+  /* deep navy night, cool white, aqua + azure, with a touch of coral */
+  --color-ink: #060d1c;
+  --color-deep: #0b1630;
+  --color-snow: #eef4ff;
+  --color-mist: #93a5c6;
+  --color-aqua: #5eead4;
+  --color-azure: #4d8dff;
+  --color-coral: #ff8a73;
+
+  --font-display: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-script: "Great Vibes", "Snell Roundhand", "Segoe Script", cursive;
+}
+
+:root {
+  --line: rgba(170, 200, 255, 0.14);
+  --line-strong: rgba(170, 200, 255, 0.28);
+  --aqua-soft: rgba(94, 234, 212, 0.5);
+  --aqua-faint: rgba(94, 234, 212, 0.2);
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+body {
+  background-color: #060d1c;
+  color: #eef4ff;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: #5eead4;
+  color: #060d1c;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #060d1c;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a2948;
+  border: 2px solid #060d1c;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5eead4;
+}
+
+/* ───────────────────────── shared pieces ───────────────────────── */
+
+/* film grain */
+.grain {
+  position: fixed;
+  inset: -60%;
+  width: 220%;
+  height: 220%;
+  pointer-events: none;
+  z-index: 80;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 9s steps(6) infinite;
+}
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-2%, 2%); }
+  40% { transform: translate(2%, -1.5%); }
+  60% { transform: translate(-1.5%, -2%); }
+  80% { transform: translate(1.5%, 2%); }
+}
+
+/* hairline-bordered surface with a thin aqua light along its top edge */
+.panel {
+  position: relative;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(180deg, rgba(94, 234, 212, 0.07), rgba(77, 141, 255, 0) 140px),
+    #0b1630;
+}
+
+/* aqua → azure sheen on text */
+.aqua-text {
+  background-image: linear-gradient(110deg, #c8fff6 0%, #5eead4 32%, #4d8dff 72%, #9cc2ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* circular PS seal */
+/* soft aqua spotlight that follows the pointer over any .panel (position is set from App.tsx) */
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(94, 234, 212, 0.12), transparent 65%);
+}
+@media (hover: hover) {
+  .panel:hover::after {
+    opacity: 1;
+  }
+}
+
+/* the coloured light behind the hero and contact sections drifts very slowly */
+.drift {
+  animation: drift 20s ease-in-out infinite alternate;
+}
+.drift-slow {
+  animation: drift 26s ease-in-out infinite alternate-reverse;
+}
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-5%, 6%, 0) scale(1.12); }
+}
+
+.crest {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  border-radius: 9999px;
+  border: 1px solid var(--aqua-soft);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #5eead4;
+}
+.crest::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 9999px;
+  border: 1px solid var(--aqua-faint);
+}
+
+.hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--aqua-soft) 22%, var(--aqua-soft) 78%, transparent);
+}
+
+/* line — diamond — line */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.ornament::before,
+.ornament::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+}
+.ornament::before {
+  background: linear-gradient(90deg, transparent, var(--aqua-soft));
+}
+.ornament::after {
+  background: linear-gradient(90deg, var(--aqua-soft), transparent);
+}
+.ornament > span {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  background: #5eead4;
+  transform: rotate(45deg);
+}
+
+/* buttons */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  overflow: hidden;
+  padding: 0.95rem 1.6rem;
+  border: 1px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+.btn-aqua {
+  background: #5eead4;
+  border-color: #5eead4;
+  color: #060d1c;
+}
+.btn-aqua::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.65) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-aqua:hover {
+  transform: translateY(-2px);
+}
+.btn-aqua:hover::after {
+  transform: translateX(120%);
+}
+.btn-ghost {
+  border-color: var(--line-strong);
+  color: #eef4ff;
+}
+.btn-ghost:hover {
+  border-color: #5eead4;
+  color: #5eead4;
+}
+
+/* ───────────────────────── motion ───────────────────────── */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-y, 30px));
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.mask {
+  overflow: hidden;
+  display: block;
+  /* breathing room so tight line-height never clips caps, descenders or italic overhang */
+  padding: 0.06em 0.16em 0.12em 0.06em;
+  margin: -0.06em -0.16em -0.12em -0.06em;
+}
+.mask .mask-inner {
+  display: block;
+  transform: translateY(115%);
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.mask.is-visible .mask-inner {
+  transform: translateY(0);
+}
+
+.hero-rise {
+  animation: rise 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes rise {
+  from { transform: translateY(108%); }
+  to { transform: translateY(0); }
+}
+.hero-fade {
+  animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+.modal-fade {
+  animation: modalFade 0.3s ease-out both;
+}
+.modal-pop {
+  animation: modalPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes modalFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes modalPop {
+  from { opacity: 0; transform: translateY(28px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+.marquee-track {
+  animation: marquee 44s linear infinite;
+}
+.marquee-track.reverse {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+.spin-slow {
+  animation: spinn 24s linear infinite;
+}
+@keyframes spinn {
+  to { transform: rotate(360deg); }
+}
+
+.pulse-dot {
+  animation: pulseDot 2.2s infinite;
+}
+@keyframes pulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(94, 234, 212, 0.55); }
+  70% { box-shadow: 0 0 0 9px rgba(94, 234, 212, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(94, 234, 212, 0); }
+}
+
+.slide-line {
+  animation: slideLine 2.2s ease-in-out infinite;
+}
+@keyframes slideLine {
+  0% { transform: translateX(-110%); }
+  55%, 100% { transform: translateX(220%); }
+}
+
+/* ───────────────────────── links & cursor ───────────────────────── */
+
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 1px;
+  width: 100%;
+  background: #5eead4;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.big-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, #5eead4, rgba(94, 234, 212, 0.25));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.big-link:hover::after,
+.big-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1px solid rgba(94, 234, 212, 0.85);
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 110;
+  will-change: transform;
+}
+@media (pointer: coarse) {
+  .cursor-ring {
+    display: none;
+  }
+}
+
+/* ───────────────────────── reduced motion ───────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .grain,
+  .marquee-track,
+  .spin-slow,
+  .pulse-dot,
+  .slide-line,
+  .hero-rise,
+  .hero-fade,
+  .modal-fade,
+  .modal-pop {
+    animation: none !important;
+  }
+  .reveal,
+  .mask .mask-inner,
+  .btn,
+  .btn-aqua::after {
+    transition: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .mask .mask-inner {
+    transform: none;
+  }
+}
+
+/* no spotlight on the certificate viewer — the aqua light would tint the white paper */
+.panel.no-spot::after {
+  display: none;
+}
+
+/* the drifting background light is switched off for people who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .drift,
+  .drift-slow {
+    animation: none !important;
+  }
+}
+
+/* keeps small writing easy to read when a photo sits behind it */
+.legible {
+  text-shadow:
+    0 1px 2px rgba(6, 13, 28, 0.65),
+    0 0 22px rgba(6,13,28,0.8);
+}
